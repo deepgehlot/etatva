@@ -1,0 +1,99 @@
+{
+  "expo": {
+    "name": "E Tatva",
+    "slug": "matriosChargingStation",
+    "version": "1.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/images/adaptive-icon.png",
+    "scheme": "matrioschargingstation",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.matrios",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "icon": {
+        "dark": "./assets/images/adaptive-icon.png",
+        "light": "./assets/images/adaptive-icon.png",
+        "tinted": "./assets/images/adaptive-icon.png"
+      },
+      "config": {
+        "googleMapsApiKey": "AIzaSyDHoWgfRUDARs-aKSXPjqRP7BZe_Xy7e2M"
+      }
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "pan",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyBTXJ6u8xvNUOi0-gwNqMzBk7E0F7I_BUI"
+        }
+      },
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-icon.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "in.matrios",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/adaptive-icon.png"
+    },
+    "plugins": [
+      [
+        "react-native-maps",
+        {
+          "iosGoogleMapsApiKey": "AIzaSyDHoWgfRUDARs-aKSXPjqRP7BZe_Xy7e2M",
+          "androidGoogleMapsApiKey": "AIzaSyBTXJ6u8xvNUOi0-gwNqMzBk7E0F7I_BUI"
+        }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/adaptive-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#2B895E",
+          "dark": {
+            "backgroundColor": "#2B895E"
+          }
+        }
+      ],
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "E Tatva needs access to your location to display nearby EV charging stations on the map and calculate the distance to the nearest plug.",
+          "locationWhenInUsePermission": "E Tatva needs access to your location while using the app to show nearby EV charging stations on the interactive map."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "E Tatva needs access to your photo library so you can select and upload a profile picture for your account.",
+          "cameraPermission": "E Tatva needs access to your camera so you can take a new photo to use as your profile picture."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "25ad8259-ffe3-4b5c-91ac-73858c41cc1a"
+      }
+    }
+  }
+}

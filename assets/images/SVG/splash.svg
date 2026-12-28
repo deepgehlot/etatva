@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 812" width="375" height="812">
+  <defs>
+    
+    <radialGradient id="bg-gradient" cx="50%" cy="46%" r="65%" fx="50%" fy="46%">
+      <stop offset="0%" stop-color="#42BA81" />
+      <stop offset="45%" stop-color="#359E6E" />
+      <stop offset="100%" stop-color="#287654" />
+    </radialGradient>
+
+    
+    <clipPath id="screen-clip">
+      <rect width="375" height="812" rx="28" ry="28" />
+    </clipPath>
+
+    
+    <g id="etatva-mark">
+      
+      <path d="M 108 358 A 80 80 0 0 1 183 278" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt" />
+      <path d="M 192 278 A 80 80 0 0 1 267 358" fill="none" stroke="#A6D4E5" stroke-width="6" stroke-linecap="butt" />
+      <path d="M 267 368 A 80 80 0 0 1 192 448" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt" />
+      <path d="M 183 448 A 80 80 0 0 1 108 368" fill="none" stroke="#A6D4E5" stroke-width="6" stroke-linecap="butt" />
+
+      
+      <g transform="translate(132, 307) scale(0.112)">
+        <path d="M 885 745 C 835 840 720 915 570 940 C 310 982 70 810 28 550 C -14 290 160 50 420 12 C 640 -20 845 100 928 295 C 940 322 945 352 945 352 L 325 635 L 395 510 L 790 325 C 725 195 585 118 430 142 C 240 172 112 345 142 535 C 172 725 348 852 538 822 C 635 806 720 755 775 685 L 920 685 C 908 708 897 728 885 745 Z" fill="#FFFFFF" />
+        
+        <path d="M 325 635 L 395 510 L 445 487 L 375 612 Z" fill="#A6D4E5" />
+      </g>
+    </g>
+  </defs>
+
+  <g clip-path="url(#screen-clip)">
+    
+    <rect width="375" height="812" fill="url(#bg-gradient)" />
+
+    
+    <g opacity="0.10" transform="translate(-265, 225) scale(1.8)">
+      <use href="#etatva-mark" />
+    </g>
+
+    
+    <use href="#etatva-mark" />
+
+    
+    <text x="187.5" y="518" text-anchor="middle" font-family="Poppins, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="1">
+      <tspan fill="#A6D4E5">E</tspan>
+      <tspan fill="#FFFFFF"> Tat</tspan><tspan fill="#A6D4E5">v</tspan><tspan fill="#FFFFFF">a</tspan>
+    </text>
+
+    
+    <text x="187.5" y="546" text-anchor="middle" font-family="Poppins, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="1.2" fill="#FFFFFF" opacity="0.95">
+      POWER UP YOUR JOURNEY
+    </text>
+  </g>
+</svg>
