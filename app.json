@@ -2,6 +2,7 @@
   "expo": {
     "name": "E Tatva",
     "slug": "matriosChargingStation",
+    "owner": "shapebytes",
     "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/adaptive-icon.png",
@@ -92,7 +93,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "25ad8259-ffe3-4b5c-91ac-73858c41cc1a"
+        "projectId": "126b41a7-2395-4d2e-8bf8-88deb5e85880"
       }
     }
   }
