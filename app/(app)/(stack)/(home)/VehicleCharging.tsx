@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import SimpleHeader from "@/components/ui/SimpleHeader";
 import { Outfit } from "@/constants/outfit";
@@ -23,7 +24,6 @@ import {
     StyleSheet,
     Text,
     TouchableOpacity,
-    useColorScheme,
     Vibration,
     View
 } from "react-native";

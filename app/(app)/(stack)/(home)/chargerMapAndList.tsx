@@ -1,10 +1,11 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 // import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import React from 'react'
-import { Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 // const Tab = createMaterialTopTabNavigator();

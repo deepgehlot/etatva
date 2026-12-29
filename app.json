@@ -64,9 +64,9 @@
           "image": "./assets/images/adaptive-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#2B895E",
+          "backgroundColor": "#6a9d47",
           "dark": {
-            "backgroundColor": "#2B895E"
+            "backgroundColor": "#6a9d47"
           }
         }
       ],

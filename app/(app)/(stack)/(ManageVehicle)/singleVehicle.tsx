@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import ItemSeparator from '@/components/Setting/ItemSeparator'
@@ -12,7 +13,7 @@ import axios from 'axios'
 import { Image } from 'expo-image'
 import { router, useLocalSearchParams } from 'expo-router'
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { ActivityIndicator, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from 'react-native-simple-toast'
@@ -142,6 +143,7 @@ const SingleVehicle = () => {
                     <Image source={require("@/assets/images/SVG/arrow-left.svg")} style={{
                         height: "60%",
                         width: "60%",
+                        tintColor: Colors[colorScheme ?? 'dark'].text,
                         transform: [{
                             rotate: '180deg'
                         }],
@@ -171,7 +173,7 @@ const SingleVehicle = () => {
                 </TouchableOpacity>
             </View>
             <View style={{
-                backgroundColor: '#fff',
+                backgroundColor: colorScheme === 'dark' ? Colors.dark.secondaryBackground : '#fff',
                 borderRadius: 10,
                 padding: responsiveWidth(5),
                 alignItems: 'center',
@@ -275,7 +277,7 @@ const SingleVehicle = () => {
                         alignSelf: "flex-end"
                     }} >
                         <Text style={{
-                            color: Colors[colorScheme ?? 'dark'].text,
+                            color: '#11181C',
                             fontFamily: Outfit.SemiBold,
                             fontSize: 13,
                             textTransform: "uppercase"
@@ -298,9 +300,9 @@ const SingleVehicle = () => {
                                     alignItems: "center",
                                     gap: 5
                                 }} >
-                                <FontAwesome5 name="plug" size={15} color="#43596D" />
+                                <FontAwesome5 name="plug" size={15} color={Colors[colorScheme ?? 'dark'].icon} />
                                 <Text style={{
-                                    color: "#43596D",
+                                    color: Colors[colorScheme ?? 'dark'].icon,
                                     fontFamily: Outfit.SemiBold,
                                     fontSize: 13,
                                 }}>{thisVehicle?.charge_port}</Text>
@@ -348,6 +350,7 @@ const SingleVehicle = () => {
                 snapPoints={snapPoints}
                 index={-1}
                 backgroundStyle={{
+                    backgroundColor: Colors[colorScheme ?? 'dark'].background,
                     borderTopLeftRadius: 60,
                     borderTopRightRadius: 60,
                     elevation: 30
@@ -372,7 +375,7 @@ const SingleVehicle = () => {
 
                     <Text style={{
                         textAlign: 'center',
-                        color: '#333',
+                        color: Colors[colorScheme ?? 'dark'].icon,
                         marginBottom: 15,
                         fontFamily: Outfit.Regular,
                         fontSize: responsiveFontSize(1.7),
@@ -390,23 +393,23 @@ const SingleVehicle = () => {
                         <BottomSheetTextInput
                             value={newRegistrationNumber}
                             onChangeText={setNewRegistrationNumber}
+                            autoCapitalize="characters"
+                            autoCorrect={false}
+                            spellCheck={false}
                             style={{
-                                width: "100%",
+                                flex: 1,
                                 height: 60,
                                 borderRadius: 50,
                                 textAlign: 'center',
                                 fontSize: 15,
-                                color: '#000',
-                                marginHorizontal: 8,
+                                color: Colors[colorScheme ?? 'dark'].text,
                                 fontWeight: '600',
                                 borderWidth: 1,
                                 borderColor: '#aaa',
                                 fontFamily: Outfit.Medium,
-                                textTransform: "uppercase"
                             }}
-                            cursorColor="transparent"
                             placeholder='Enter New Vehicle Number'
-                            placeholderTextColor={"#555"}
+                            placeholderTextColor={Colors[colorScheme ?? 'dark'].icon}
                         />
                     </View>
                     <Text style={{
@@ -432,9 +435,9 @@ const SingleVehicle = () => {
                             paddingVertical: 15,
                         }}>
                         {loading ? (
-                            <ActivityIndicator size="small" color={Colors[colorScheme ?? "dark"].background} />
+                            <ActivityIndicator size="small" color="#fff" />
                         ) : (<Text style={{
-                            color: Colors[colorScheme ?? "dark"].background,
+                            color: "#fff",
                             fontFamily: Outfit.SemiBold,
                             fontSize: 18,
                             marginRight: 8

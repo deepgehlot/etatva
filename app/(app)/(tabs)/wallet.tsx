@@ -1,6 +1,8 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import WalletHistorySkeleton from '@/components/Skeleton/WalletHistoryCardSkeleton'
+import SimpleHeader from '@/components/ui/SimpleHeader'
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import useUserStore from '@/store/auth.store'
@@ -9,8 +11,9 @@ import axios from 'axios'
 import { Image, ImageBackground } from 'expo-image'
 import { router, useFocusEffect } from 'expo-router'
 import React, { useCallback, useState } from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from 'react-native-simple-toast'
 
 interface WalletHistory {
@@ -23,6 +26,7 @@ interface WalletHistory {
 
 const wallet = () => {
   const colorScheme = useColorScheme()
+  const inset = useSafeAreaInsets()
   const { user, setUser } = useUserStore()
 
   const [data, setData] = useState<WalletHistory[]>([])
@@ -69,7 +73,7 @@ const wallet = () => {
 
     // Helpers for logic
     const isCredit = item.transactionType === 'ADD';
-    const statusColor = isCredit ? '#4CAF50' : '#F44336'; // Green vs Red
+    const statusColor = isCredit ? '#6a9d47' : '#F44336'; // Green vs Red
     const iconName = isCredit ? 'arrow-down' : 'arrow-up'; // Arrow down means money coming in (often) or use plus/minus
     const sign = isCredit ? '+' : '-';
 
@@ -199,14 +203,17 @@ const wallet = () => {
       justifyContent: 'flex-start',
       alignItems: 'flex-start',
       backgroundColor: Colors[colorScheme ?? 'dark'].secondaryBackground,
-      paddingBottom: 100,
+      paddingTop: inset.top,
 
     }} >
+      <View style={{ width: "100%" }}>
+        <SimpleHeader name="Wallet" />
+      </View>
       <View style={{
-        height: responsiveHeight(25),
-        justifyContent: "flex-end",
+        justifyContent: "center",
         alignItems: "center",
-        width: "100%"
+        width: "100%",
+        paddingTop: responsiveHeight(1),
       }} >
         <Image
           style={{
@@ -250,14 +257,14 @@ const wallet = () => {
             <Text style={{
               fontSize: responsiveFontSize(3.5),
               textAlign: "center",
-              color: Colors[colorScheme ?? "dark"].background,
+              color: "#fff",
               fontFamily: Outfit.SemiBold,
               lineHeight: responsiveHeight(3.5)
             }} >₹{user?.balance}</Text>
             <Text style={{
               fontSize: responsiveFontSize(1.4),
               textAlign: "center",
-              color: Colors[colorScheme ?? "dark"].background,
+              color: "#fff",
               fontFamily: Outfit.Regular,
             }} >Total Balance</Text>
           </View>
@@ -266,7 +273,7 @@ const wallet = () => {
             onPress={() => router.push("/(app)/(stack)/(settings)/addMoney")}
             style={{
               paddingHorizontal: 10,
-              backgroundColor: "#fff",
+              backgroundColor: Colors[colorScheme ?? "dark"].background,
               borderTopLeftRadius: 50,
               borderBottomLeftRadius: 50,
             }} >
@@ -298,7 +305,8 @@ const wallet = () => {
         }}>
           <Text style={{
             fontSize: responsiveFontSize(2.2),
-            fontFamily: Outfit.SemiBold
+            fontFamily: Outfit.SemiBold,
+            color: Colors[colorScheme ?? "dark"].text,
           }}>Payment History</Text>
           {/* <Image
             source={require("@/assets/images/SVG/filterIcon.svg")}
@@ -322,6 +330,7 @@ const wallet = () => {
           contentContainerStyle={{
             flexGrow: 1,
             paddingHorizontal: 10,
+            paddingBottom: responsiveHeight(12),
             width: responsiveWidth(100),
           }}
           data={data}

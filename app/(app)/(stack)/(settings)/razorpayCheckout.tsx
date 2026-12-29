@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
 import SimpleHeader from "@/components/ui/SimpleHeader";
@@ -13,7 +14,6 @@ import {
     ScrollView,
     Text,
     TouchableOpacity,
-    useColorScheme,
     View
 } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";

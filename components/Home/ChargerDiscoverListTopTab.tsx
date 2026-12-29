@@ -1,9 +1,10 @@
-import { Outfit } from '@/constants/outfit'
-import { Colors } from '@/constants/theme'
-import { FontAwesome5, FontAwesome6 } from '@expo/vector-icons'
-import React from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
-import { responsiveWidth } from 'react-native-responsive-dimensions'
+import { Outfit } from '@/constants/outfit';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { FontAwesome5, FontAwesome6 } from '@expo/vector-icons';
+import React from 'react';
+import { FlatList, Text, TouchableOpacity, View } from 'react-native';
+import { responsiveWidth } from 'react-native-responsive-dimensions';
 
 const ChargerDiscoverListTopTab = () => {
     const colorScheme = useColorScheme()
@@ -37,12 +38,12 @@ const ChargerDiscoverListTopTab = () => {
                             width: 48,
                             height: 48,
                             borderRadius: 24,
-                            backgroundColor: '#2ecc71',
+                            backgroundColor: '#6a9d47',
                             justifyContent: 'center',
                             alignItems: 'center',
                         }}
                     >
-                        <FontAwesome5 name="gas-pump" size={24} color="#fff" />
+                        <FontAwesome5 name="charging-station" size={22} color="#fff" />
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                         <FontAwesome5 name="plug" size={12} color="#222" />
@@ -68,7 +69,7 @@ const ChargerDiscoverListTopTab = () => {
                         <Text
                             style={{
                                 backgroundColor: '#E9FAF0',
-                                color: '#2ecc71',
+                                color: '#6a9d47',
                                 fontSize: 12,
                                 fontFamily: Outfit.SemiBold,
                                 paddingHorizontal: 10,

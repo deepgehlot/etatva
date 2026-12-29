@@ -1,11 +1,12 @@
-import { CustomMapStyle } from '@/constants/mapStyling'
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { CustomMapStyle, DarkMapStyle } from '@/constants/mapStyling'
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { SingleChargerAmenitiesType } from '@/types/singleChargerType'
 import { FontAwesome6 } from '@expo/vector-icons'
 import { Image } from 'expo-image'
 import React, { useCallback } from 'react'
-import { Linking, Platform, ScrollView, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { Linking, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps'
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import Toast from "react-native-simple-toast"
@@ -82,7 +83,8 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                     moveOnMarkerPress={false}
                     toolbarEnabled={false}
                     zoomControlEnabled={false}
-                    customMapStyle={CustomMapStyle}
+                    customMapStyle={colorScheme === 'dark' ? DarkMapStyle : CustomMapStyle}
+                    userInterfaceStyle={colorScheme === 'dark' ? 'dark' : 'light'}
                     initialRegion={{
                         latitude: latitude,
                         longitude: longitude,
@@ -126,6 +128,8 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                     <Text style={{
                         fontSize: responsiveFontSize(1.9),
                         fontFamily: Outfit.Medium,
+                        color: Colors[colorScheme ?? 'dark'].text,
+                        flex: 1,
                     }}>{chargerLocation}</Text>
                 </View>
 
@@ -133,6 +137,7 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                 <Text style={{
                     fontSize: responsiveFontSize(2.4),
                     fontFamily: Outfit.SemiBold,
+                    color: Colors[colorScheme ?? 'dark'].text,
                     marginBottom: 5
                 }}>
                     Pricing Information
@@ -140,7 +145,8 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                 <Text style={{
                     fontSize: 16,
                     marginBottom: 3,
-                    fontFamily: Outfit.Regular
+                    fontFamily: Outfit.Regular,
+                    color: Colors[colorScheme ?? 'dark'].text,
                 }}>
                     • Per kWh Pricing: <Text style={{
                         fontFamily: Outfit.Medium,
@@ -155,13 +161,14 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                 </Text> */}
 
                 {/* Divider */}
-                <View style={{ borderBottomColor: '#A8D5E2', borderBottomWidth: 1, marginVertical: 10 }} />
+                <View style={{ borderBottomColor: colorScheme === 'dark' ? '#2D323B' : '#A8D5E2', borderBottomWidth: 1, marginVertical: 10 }} />
 
                 {/* Amenities */}
 
                 <Text style={{
                     fontSize: responsiveFontSize(2.4),
                     fontFamily: Outfit.SemiBold,
+                    color: Colors[colorScheme ?? 'dark'].text,
                     marginBottom: 10
                 }}>Amenities</Text>
                 <View style={{
@@ -181,10 +188,10 @@ const DetailsTopTab = ({ longitude, latitude, amenities, pricePerUnit, chargerLo
                                     alignSelf: "flex-start"
                                 }}
                             >
-                                <Text style={{ fontSize: 14, fontFamily: Outfit.Medium }}>{item?.amenityName}</Text>
+                                <Text style={{ fontSize: 14, fontFamily: Outfit.Medium, color: '#11181C' }}>{item?.amenityName}</Text>
                             </View>
                         )
-                    }) : <Text style={{ fontSize: 14, fontFamily: Outfit.Medium, textAlign: "center", width: "100%" }}>No Amenities</Text>}
+                    }) : <Text style={{ fontSize: 14, fontFamily: Outfit.Medium, color: Colors[colorScheme ?? 'dark'].icon, textAlign: "center", width: "100%" }}>No Amenities</Text>}
                 </View>
             </View>
         </ScrollView>

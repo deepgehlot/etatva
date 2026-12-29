@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import SimpleHeader from '@/components/ui/SimpleHeader'
@@ -15,7 +16,6 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    useColorScheme,
     View
 } from 'react-native'
 import {
@@ -246,7 +246,7 @@ const AddReview = () => {
                 >
                     <Text
                         style={{
-                            color: Colors[colorScheme ?? 'dark'].background,
+                            color: '#fff',
                             fontSize: responsiveFontSize(2),
                             fontFamily: Outfit.SemiBold
                         }}>

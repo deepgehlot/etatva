@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API';
 import { useHandleError } from '@/components/CommonFunctions/useHandleError';
 import { timeAgo } from '@/components/CommonFunctions/useTimeAgo';
@@ -10,7 +11,7 @@ import axios from 'axios';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native';
+import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from "react-native-simple-toast";
@@ -79,7 +80,7 @@ const Notification = () => {
                 style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    backgroundColor: '#fff',
+                    backgroundColor: Colors[colorScheme ?? "dark"].background,
                     borderRadius: 10,
                     padding: 10,
                     shadowColor: Colors[colorScheme ?? "dark"].text,
@@ -140,7 +141,6 @@ const Notification = () => {
         <View style={{
             paddingTop: inset.top,
             backgroundColor: Colors[colorScheme ?? 'dark'].secondaryBackground,
-            paddingBottom: 100,
             flex: 1,
         }} >
             <SimpleHeader name='Notifications' />
@@ -151,8 +151,8 @@ const Notification = () => {
                 contentContainerStyle={{
                     flexGrow: 1,
                     paddingHorizontal: 10,
+                    paddingBottom: responsiveHeight(12),
                     width: responsiveWidth(100),
-                    marginBottom: 50,
                     backgroundColor: Colors[colorScheme ?? 'dark'].secondaryBackground
                 }}
                 data={data}

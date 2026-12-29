@@ -1,9 +1,10 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { allVehiclesType } from '@/app/(app)/(stack)/(ManageVehicle)/addNewVehicles';
 import { Outfit } from '@/constants/outfit';
 import { Colors } from '@/constants/theme';
 import { Image } from 'expo-image';
 import React from 'react';
-import { FlatList, Text, TextInput, TouchableOpacity, useColorScheme, View } from 'react-native';
+import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

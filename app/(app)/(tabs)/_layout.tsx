@@ -102,7 +102,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="wallet"
           options={{
-            title: "Explore",
+            title: "Wallet",
             tabBarIcon: ({ color }) => (
               <IconSymbol size={28} name="paperplane.fill" color={color} />
             ),
@@ -111,7 +111,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="notification"
           options={{
-            title: "Explore",
+            title: "Notifications",
             tabBarIcon: ({ color }) => (
               <IconSymbol size={28} name="paperplane.fill" color={color} />
             ),
@@ -120,7 +120,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="history"
           options={{
-            title: "Explore",
+            title: "History",
             tabBarIcon: ({ color }) => (
               <IconSymbol size={28} name="paperplane.fill" color={color} />
             ),
@@ -129,7 +129,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="settings"
           options={{
-            title: "Explore",
+            title: "Settings",
             tabBarIcon: ({ color }) => (
               <IconSymbol size={28} name="paperplane.fill" color={color} />
             ),
@@ -175,7 +175,7 @@ export default function TabLayout() {
             isActive={ActiveTab === "/wallet"}
           />
           <TabItem
-            name={"Notification"}
+            name={"Notifications"}
             iconURL={require("@/assets/images/SVG/notification.svg")}
             onPress={() => router.push("/(app)/(tabs)/notification")}
             isActive={ActiveTab === "/notification"}
@@ -187,7 +187,7 @@ export default function TabLayout() {
             isActive={ActiveTab === "/history"}
           />
           <TabItem
-            name={"Setting"}
+            name={"Settings"}
             iconURL={require("@/assets/images/SVG/setting.svg")}
             onPress={() => router.push("/(app)/(tabs)/settings")}
             isActive={ActiveTab === "/settings"}

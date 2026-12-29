@@ -1,10 +1,10 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Colors } from '@/constants/theme'; // Adjust path as needed
 import React, { useEffect, useRef } from 'react';
 import {
     Animated,
     DimensionValue,
     StyleProp,
-    useColorScheme,
     View,
     ViewStyle
 } from 'react-native';

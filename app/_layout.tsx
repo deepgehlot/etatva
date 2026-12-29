@@ -86,10 +86,10 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{
       flex: 1,
-      backgroundColor: "#fff",
+      backgroundColor: colorScheme === 'dark' ? '#121417' : '#fff',
     }} >
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <StatusBar style='dark' animated={true} />
+        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} animated={true} />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Protected guard={!user?.accessToken} >
             <Stack.Screen name="(auth)" options={{ headerShown: false }} />

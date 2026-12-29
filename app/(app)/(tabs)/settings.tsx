@@ -3,11 +3,14 @@ import ItemSeparator from "@/components/Setting/ItemSeparator";
 import SettingItem from "@/components/Setting/SettingItem";
 import { Outfit } from "@/constants/outfit";
 import { Colors } from "@/constants/theme";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import useUserStore from "@/store/auth.store";
+import useUIStore from "@/store/ui.store";
 import { useUserVehiclesStore } from "@/store/useUserVehicles.store";
 import {
   AntDesign,
   Feather,
+  FontAwesome5,
   Fontisto,
   Ionicons,
   MaterialCommunityIcons,
@@ -23,7 +26,6 @@ import {
   ScrollView,
   Text,
   TouchableOpacity,
-  useColorScheme,
   View,
 } from "react-native";
 import Modal from "react-native-modal";
@@ -36,6 +38,7 @@ import Toast from "react-native-simple-toast";
 
 const Settings = () => {
   const colorScheme = useColorScheme();
+  const { theme, toggleTheme } = useUIStore();
   const { setUser, user } = useUserStore();
   const { clearUserVehicles } = useUserVehiclesStore();
 
@@ -77,7 +80,6 @@ const Settings = () => {
         justifyContent: "flex-start",
         alignItems: "flex-start",
         backgroundColor: Colors[colorScheme ?? "dark"].background,
-        paddingBottom: 100,
       }}
     >
       <View
@@ -167,6 +169,7 @@ const Settings = () => {
       </Text>
 
       <ScrollView
+        showsVerticalScrollIndicator={false}
         style={{
           width: responsiveWidth(90),
           marginHorizontal: "auto",
@@ -174,6 +177,7 @@ const Settings = () => {
         }}
         contentContainerStyle={{
           alignItems: "center",
+          paddingBottom: responsiveHeight(12),
         }}
       >
         <ImageBackground
@@ -209,7 +213,7 @@ const Settings = () => {
               style={{
                 fontSize: responsiveFontSize(3.5),
                 textAlign: "center",
-                color: Colors[colorScheme ?? "dark"].background,
+                color: "#fff",
                 fontFamily: Outfit.SemiBold,
               }}
             >
@@ -219,7 +223,7 @@ const Settings = () => {
               style={{
                 fontSize: responsiveFontSize(1.4),
                 textAlign: "center",
-                color: Colors[colorScheme ?? "dark"].background,
+                color: "#fff",
                 fontFamily: Outfit.Regular,
               }}
             >
@@ -231,7 +235,7 @@ const Settings = () => {
             onPress={() => router.push("/(app)/(stack)/(settings)/addMoney")}
             style={{
               paddingHorizontal: 10,
-              backgroundColor: "#fff",
+              backgroundColor: Colors[colorScheme ?? "dark"].background,
               borderTopLeftRadius: 50,
               borderBottomLeftRadius: 50,
             }}
@@ -250,7 +254,7 @@ const Settings = () => {
           </TouchableOpacity>
         </ImageBackground>
         <SettingItem
-          icon={<AntDesign name="car" size={24} color="black" />}
+          icon={<AntDesign name="car" size={24} color={Colors[colorScheme ?? "dark"].text} />}
           name="Vehicles"
           onPress={() =>
             router.push("/(app)/(stack)/(ManageVehicle)/yourVehicles")
@@ -259,10 +263,10 @@ const Settings = () => {
         <ItemSeparator />
         <SettingItem
           icon={
-            <MaterialCommunityIcons
-              name="gas-station-outline"
-              size={24}
-              color="black"
+            <FontAwesome5
+              name="charging-station"
+              size={20}
+              color={Colors[colorScheme ?? "dark"].text}
             />
           }
           name="Favorite Stations"
@@ -271,51 +275,69 @@ const Settings = () => {
           }
         />
         <ItemSeparator />
-        <SettingItem
+        {/* <SettingItem
           icon={<Ionicons name="wallet-outline" size={24} color="black" />}
           name="Wallet History"
           onPress={() => router.push("/(app)/(tabs)/wallet")}
         />
-        <ItemSeparator />
+        <ItemSeparator /> */}
 
-        {/* <View
-                    style={{
-                        flexDirection: "row",
-                        alignItems: "center",
-                        gap: 10,
-                        paddingHorizontal: 10,
-                        position: "relative",
-                        width: "100%",
-                        paddingVertical: 15
-                    }} >
-                    <Ionicons name="notifications-outline" size={24} color="black" />
-                    <Text style={{
-                        fontSize: responsiveFontSize(1.9),
-                        textAlign: "center",
-                        color: "#000",
-                        fontFamily: Outfit.Regular,
-                    }} >Notifications</Text>
-                    <TouchableOpacity style={{ position: "absolute", right: 0 }}  >
-                        {
-                            1 ? (<Fontisto name="toggle-on" size={34} color={Colors[colorScheme ?? "dark"].tint} />) : (<Fontisto name="toggle-off" size={34} color={"#aaa"} />)
-                        }
-                    </TouchableOpacity>
-                </View> */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+            paddingHorizontal: 10,
+            position: "relative",
+            width: "100%",
+            paddingVertical: 15,
+          }}
+        >
+          <Ionicons
+            name="moon-outline"
+            size={24}
+            color={Colors[colorScheme ?? "dark"].text}
+          />
+          <Text
+            style={{
+              fontSize: responsiveFontSize(1.9),
+              textAlign: "center",
+              color: Colors[colorScheme ?? "dark"].text,
+              fontFamily: Outfit.Regular,
+            }}
+          >
+            Dark Mode
+          </Text>
+          <TouchableOpacity
+            onPress={toggleTheme}
+            style={{ position: "absolute", right: 0 }}
+          >
+            <Fontisto
+              name={theme === "dark" ? "toggle-on" : "toggle-off"}
+              size={34}
+              color={
+                theme === "dark"
+                  ? Colors[colorScheme ?? "dark"].tint
+                  : "#aaa"
+              }
+            />
+          </TouchableOpacity>
+        </View>
         <ItemSeparator />
         <SettingItem
-          icon={<Feather name="phone-call" size={24} color="black" />}
+          icon={<Feather name="phone-call" size={24} color={Colors[colorScheme ?? "dark"].text} />}
           name="Contact Us"
           onPress={() => router.push("/(app)/(stack)/(settings)/contectUs")}
         />
         <ItemSeparator />
         <SettingItem
-          icon={<Feather name="info" size={24} color="black" />}
+          icon={<Feather name="info" size={24} color={Colors[colorScheme ?? "dark"].text} />}
           name="Help"
           onPress={() => router.push("/(app)/(stack)/(settings)/help")}
         />
         <ItemSeparator />
         <SettingItem
-          icon={<Fontisto name="cloudy" size={24} color="black" />}
+          icon={<Fontisto name="cloudy" size={24} color={Colors[colorScheme ?? "dark"].text} />}
           name="About Us"
           onPress={() => Linking.openURL("https://matrios.in/")}
         />
@@ -398,7 +420,7 @@ const Settings = () => {
           <View
             style={{
               width: responsiveWidth(85),
-              backgroundColor: "#fff",
+              backgroundColor: Colors[colorScheme ?? "dark"].background,
               borderRadius: 20,
               overflow: "hidden",
               elevation: 12,
@@ -410,7 +432,7 @@ const Settings = () => {
           >
             {/* Header Gradient + Icon */}
             <LinearGradient
-              colors={["#4CAF50", "#8BC34A"]}
+              colors={["#6a9d47", "#8BC34A"]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={{
@@ -448,7 +470,7 @@ const Settings = () => {
                 style={{
                   fontSize: responsiveFontSize(2.2),
                   textAlign: "center",
-                  color: "#333",
+                  color: Colors[colorScheme ?? "dark"].text,
                   lineHeight: 26,
                   fontFamily: Outfit.Medium,
                 }}
@@ -463,7 +485,7 @@ const Settings = () => {
               style={{
                 flexDirection: "row",
                 borderTopWidth: 1,
-                borderTopColor: "#eee",
+                borderTopColor: colorScheme === "dark" ? "#2D323B" : "#eee",
               }}
             >
               {/* Cancel */}
@@ -474,14 +496,14 @@ const Settings = () => {
                   paddingVertical: 16,
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#f7f7f7",
+                  backgroundColor: Colors[colorScheme ?? "dark"].secondaryBackground,
                 }}
                 activeOpacity={0.7}
               >
                 <Text
                   style={{
                     fontSize: responsiveFontSize(2.3),
-                    color: "#666",
+                    color: Colors[colorScheme ?? "dark"].icon,
                     fontFamily: Outfit.SemiBold,
                   }}
                 >
@@ -490,7 +512,7 @@ const Settings = () => {
               </TouchableOpacity>
 
               {/* Divider */}
-              <View style={{ width: 1, backgroundColor: "#ddd" }} />
+              <View style={{ width: 1, backgroundColor: colorScheme === "dark" ? "#2D323B" : "#ddd" }} />
 
               {/* Logout */}
               <TouchableOpacity
@@ -504,7 +526,7 @@ const Settings = () => {
                   paddingVertical: 16,
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#fff",
+                  backgroundColor: Colors[colorScheme ?? "dark"].background,
                 }}
                 activeOpacity={0.7}
               >
@@ -554,7 +576,7 @@ const Settings = () => {
           <View
             style={{
               width: responsiveWidth(85),
-              backgroundColor: "#fff",
+              backgroundColor: Colors[colorScheme ?? "dark"].background,
               borderRadius: 20,
               overflow: "hidden",
               elevation: 12,
@@ -604,7 +626,7 @@ const Settings = () => {
                 style={{
                   fontSize: responsiveFontSize(2.1),
                   textAlign: "center",
-                  color: "#333",
+                  color: Colors[colorScheme ?? "dark"].text,
                   lineHeight: 26,
                   fontFamily: Outfit.Medium,
                 }}
@@ -618,7 +640,7 @@ const Settings = () => {
               style={{
                 flexDirection: "row",
                 borderTopWidth: 1,
-                borderTopColor: "#eee",
+                borderTopColor: colorScheme === "dark" ? "#2D323B" : "#eee",
               }}
             >
               {/* Cancel */}
@@ -630,14 +652,14 @@ const Settings = () => {
                   paddingVertical: 16,
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#f7f7f7",
+                  backgroundColor: Colors[colorScheme ?? "dark"].secondaryBackground,
                 }}
                 activeOpacity={0.7}
               >
                 <Text
                   style={{
                     fontSize: responsiveFontSize(2.3),
-                    color: "#666",
+                    color: Colors[colorScheme ?? "dark"].icon,
                     fontFamily: Outfit.SemiBold,
                   }}
                 >
@@ -646,7 +668,7 @@ const Settings = () => {
               </TouchableOpacity>
 
               {/* Divider */}
-              <View style={{ width: 1, backgroundColor: "#ddd" }} />
+              <View style={{ width: 1, backgroundColor: colorScheme === "dark" ? "#2D323B" : "#ddd" }} />
 
               {/* Delete */}
               <TouchableOpacity
@@ -657,7 +679,7 @@ const Settings = () => {
                   paddingVertical: 16,
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "#fff",
+                  backgroundColor: Colors[colorScheme ?? "dark"].background,
                 }}
                 activeOpacity={0.7}
               >

@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { useUserVehiclesStore } from '@/store/useUserVehicles.store'
@@ -5,7 +6,7 @@ import { SingleChargerConnectorType, SingleChargerType } from '@/types/singleCha
 import { FontAwesome6, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import React, { useState } from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveWidth } from 'react-native-responsive-dimensions'
 import Toast from "react-native-simple-toast"
 
@@ -42,7 +43,9 @@ const ChargerTopTab = ({
                     }
                 }}
                 style={{
-                    backgroundColor: selectedConnectorId === item?.connectorId ? "#b9d8f0ff" : '#F5F9FC',
+                    backgroundColor: selectedConnectorId === item?.connectorId
+                        ? (colorScheme === 'dark' ? '#1E3A5F' : '#b9d8f0ff')
+                        : (colorScheme === 'dark' ? '#252A32' : '#F5F9FC'),
                     padding: 10,
                     borderRadius: 10,
                     marginBottom: 10,
@@ -73,11 +76,11 @@ const ChargerTopTab = ({
                             alignItems: "center",
                             gap: 2
                         }}>
-                            <MaterialCommunityIcons name={item?.status === "Available" ? "check-decagram-outline" : "close-circle-outline"} size={14} color="black" />
+                            <MaterialCommunityIcons name={item?.status === "Available" ? "check-decagram-outline" : "close-circle-outline"} size={14} color="#11181C" />
                             <Text style={{
                                 fontSize: responsiveFontSize(1.2),
                                 fontFamily: Outfit.SemiBold,
-                                color: Colors[colorScheme ?? "dark"].text
+                                color: "#11181C"
                             }}>{item?.status}</Text>
                         </View>
                         <View style={{
@@ -89,11 +92,11 @@ const ChargerTopTab = ({
                             alignItems: "center",
                             gap: 4
                         }}>
-                            <MaterialIcons name="electric-bolt" size={14} color="black" />
+                            <MaterialIcons name="electric-bolt" size={14} color="#11181C" />
                             <Text style={{
                                 fontSize: responsiveFontSize(1.2),
                                 fontFamily: Outfit.SemiBold,
-                                color: Colors[colorScheme ?? "dark"].text
+                                color: "#11181C"
                             }}>Upto {item?.maxPower}kW</Text>
                         </View>
                     </View>
@@ -101,7 +104,7 @@ const ChargerTopTab = ({
                 <View style={{
                     alignItems: 'center'
                 }} >
-                    <FontAwesome6 name="plug" size={16} color="black" />
+                    <FontAwesome6 name="plug" size={16} color={Colors[colorScheme ?? "dark"].text} />
                     <Text style={{
                         fontSize: 14,
                         fontFamily: Outfit.Medium,
@@ -122,7 +125,7 @@ const ChargerTopTab = ({
         }}>
             <View style={{
                 flex: 1,
-                backgroundColor: 'white',
+                backgroundColor: colorScheme === 'dark' ? Colors.dark.secondaryBackground : 'white',
                 borderRadius: 12,
                 shadowColor: '#000',
                 shadowOpacity: 0.1,
@@ -149,11 +152,13 @@ const ChargerTopTab = ({
                                 <Text style={{
                                     fontFamily: Outfit.SemiBold,
                                     fontSize: responsiveFontSize(2.4),
+                                    color: Colors[colorScheme ?? "dark"].text,
                                 }}>{connectors?.name}-{connectors?.chargerType}</Text>
                                 <Text style={{
                                     fontFamily: Outfit.SemiBold,
                                     textAlign: "right",
                                     fontSize: responsiveFontSize(1.8),
+                                    color: Colors[colorScheme ?? "dark"].text,
                                 }}>₹{connectors?.pricePerUnit} Per kWh</Text>
                                 <Text style={{
                                     fontSize: responsiveFontSize(1.6),
@@ -181,7 +186,7 @@ const ChargerTopTab = ({
                                 <Text style={{
                                     fontFamily: Outfit.SemiBold,
                                     marginBottom: 4,
-                                    color: Colors[colorScheme ?? "dark"].text,
+                                    color: "#11181C",
                                     fontSize: responsiveFontSize(2.0)
                                 }}>Charger Analytics</Text>
                                 <View style={{
@@ -189,11 +194,11 @@ const ChargerTopTab = ({
                                     alignItems: "center",
                                     gap: 5
                                 }} >
-                                    <MaterialIcons name="electric-bolt" size={16} color="black" />
+                                    <MaterialIcons name="electric-bolt" size={16} color="#11181C" />
                                     <Text style={{
                                         fontSize: 13,
                                         fontFamily: Outfit.Regular,
-                                        color: Colors[colorScheme ?? "dark"].text,
+                                        color: "#11181C",
                                     }}>1k+ charging sessions done so far.</Text>
                                 </View>
                             </View>
@@ -204,9 +209,9 @@ const ChargerTopTab = ({
                 <View style={{
                     paddingBottom: 15,
                     paddingTop: 10,
-                    backgroundColor: 'white',
+                    backgroundColor: colorScheme === 'dark' ? Colors.dark.secondaryBackground : 'white',
                     borderTopWidth: 1,
-                    borderTopColor: '#f0f0f0'
+                    borderTopColor: colorScheme === 'dark' ? '#2D323B' : '#f0f0f0'
                 }}>
                     <TouchableOpacity
                         activeOpacity={.8}

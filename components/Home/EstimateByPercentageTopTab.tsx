@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { EstimateCostResponse } from '@/app/(app)/(stack)/(home)/estimatedCost'
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
@@ -6,7 +7,7 @@ import Slider from '@react-native-community/slider'
 import { useDebounce } from "@uidotdev/usehooks"
 import { useFocusEffect } from 'expo-router'
 import React, { useCallback, useEffect, useState } from 'react'
-import { Animated, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native'
+import { Animated, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
 import { responsiveFontSize, responsiveHeight } from 'react-native-responsive-dimensions'
 
 

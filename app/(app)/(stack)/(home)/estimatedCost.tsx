@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
 import EstimateByAmountTopTab from "@/components/Home/EstimateByAmountTopTab";
@@ -19,7 +20,6 @@ import {
     ActivityIndicator,
     Text,
     TouchableOpacity,
-    useColorScheme,
     View,
 } from "react-native";
 import { responsiveHeight } from "react-native-responsive-dimensions";
@@ -308,21 +308,24 @@ const EstimatedCost = () => {
                         <TouchableOpacity
                             onPress={() => router.push("/(app)/(stack)/(ManageVehicle)/yourVehicles")}
                             style={{
-                                paddingHorizontal: 12,
+                                paddingHorizontal: 10,
                                 paddingVertical: 6,
                                 borderRadius: 8,
                                 backgroundColor: Colors[colorScheme ?? 'dark'].tint,
-                                position: 'absolute',
-                                right: 15,
+                                maxWidth: 115,
                                 justifyContent: 'center',
                                 alignItems: 'center'
                             }}
                         >
-                            <Text style={{
-                                color: '#fff',
-                                fontFamily: Outfit.Bold,
-                                fontSize: 12
-                            }}>
+                            <Text
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                style={{
+                                    color: '#fff',
+                                    fontFamily: Outfit.Bold,
+                                    fontSize: 12
+                                }}
+                            >
                                 {selectedVehicle?.registration_number || "Select"}
                             </Text>
                         </TouchableOpacity>
@@ -365,7 +368,7 @@ const EstimatedCost = () => {
                                 backgroundColor: Colors[colorScheme ?? "dark"].tint,
                             },
                             tabBarStyle: {
-                                backgroundColor: "#fff",
+                                backgroundColor: Colors[colorScheme ?? "dark"].background,
                             },
                         }} />
                     <Tab.Screen
@@ -378,7 +381,7 @@ const EstimatedCost = () => {
                                 backgroundColor: Colors[colorScheme ?? "dark"].tint,
                             },
                             tabBarStyle: {
-                                backgroundColor: "#fff",
+                                backgroundColor: Colors[colorScheme ?? "dark"].background,
                             },
                         }} />
                     <Tab.Screen name="Time" component={TimeScreen} options={{
@@ -388,7 +391,7 @@ const EstimatedCost = () => {
                             backgroundColor: Colors[colorScheme ?? "dark"].tint,
                         },
                         tabBarStyle: {
-                            backgroundColor: "#fff",
+                            backgroundColor: Colors[colorScheme ?? "dark"].background,
                         },
                     }} />
                     <Tab.Screen name="percentage" component={PercentageScreen} options={{
@@ -398,7 +401,7 @@ const EstimatedCost = () => {
                             backgroundColor: Colors[colorScheme ?? "dark"].tint,
                         },
                         tabBarStyle: {
-                            backgroundColor: "#fff",
+                            backgroundColor: Colors[colorScheme ?? "dark"].background,
                         },
                     }} />
 
@@ -451,7 +454,7 @@ const EstimatedCost = () => {
                         style={{
                             height: 20,
                             width: 20,
-                            tintColor: "#000",
+                            tintColor: Colors[colorScheme ?? "dark"].text,
                             transform: [{ scale: 0.6 }]
                         }}
                     />

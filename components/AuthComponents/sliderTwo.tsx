@@ -1,8 +1,9 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { Image } from 'expo-image'
 import React from 'react'
-import { Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -66,7 +67,7 @@ const SliderTwo = ({ onNext }: { onNext: () => void }) => {
                     gap: 2
                 }} >
                     <View style={{
-                        backgroundColor: "#2B895E",
+                        backgroundColor: "#6a9d47",
                         width: 10,
                         height: 5,
                         borderRadius: 50
@@ -79,13 +80,13 @@ const SliderTwo = ({ onNext }: { onNext: () => void }) => {
                     }} />
 
                     <View style={{
-                        backgroundColor: "#2B895E",
+                        backgroundColor: "#6a9d47",
                         width: 10,
                         height: 5,
                         borderRadius: 50
                     }} />
                     <View style={{
-                        backgroundColor: "#2B895E",
+                        backgroundColor: "#6a9d47",
                         width: 10,
                         height: 5,
                         borderRadius: 50

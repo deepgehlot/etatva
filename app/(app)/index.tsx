@@ -22,7 +22,7 @@ const index = () => {
 
     if (!isHydrated || !user?.accessToken) {
         return (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#2B895E' }}>
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#6a9d47' }}>
                 <Image
                     source={require('@/assets/images/SVG/splash.svg')}
                     style={{ width: responsiveWidth(100), height: responsiveHeight(100) }}

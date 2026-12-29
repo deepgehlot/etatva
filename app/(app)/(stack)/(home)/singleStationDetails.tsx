@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import ChargerTopTab from '@/components/Home/ChargerTopTab'
@@ -10,9 +11,9 @@ import { SingleChargerType } from '@/types/singleChargerType'
 import { AntDesign, Fontisto, Ionicons } from '@expo/vector-icons'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import axios from 'axios'
-import { router, useLocalSearchParams } from 'expo-router'
-import React, { useEffect, useState } from 'react'
-import { Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
+import React, { useCallback, useState } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from "react-native-simple-toast"
@@ -149,10 +150,12 @@ const SingleStationDetails = () => {
         }
     }
 
-    useEffect(() => {
-        GetSingleStation()
-        GetChargingSession()
-    }, [])
+    useFocusEffect(
+        useCallback(() => {
+            GetSingleStation()
+            GetChargingSession()
+        }, [stationID, user?.userId])
+    )
 
     return (
         <View style={{
@@ -176,7 +179,7 @@ const SingleStationDetails = () => {
                         padding: 10,
                         borderRadius: 10,
                     }} >
-                    <Ionicons name="arrow-back" size={24} color="black" />
+                    <Ionicons name="arrow-back" size={24} color={Colors[colorScheme ?? 'dark'].text} />
                 </TouchableOpacity>
                 <Text style={{
                     fontSize: responsiveFontSize(2.5),
@@ -197,7 +200,7 @@ const SingleStationDetails = () => {
                     }} >
                     {stationData?.isFavorite ?
                         (<AntDesign name="heart" size={22} color="red" />)
-                        : (<Fontisto name={"heart-alt"} size={20} color="black" />)
+                        : (<Fontisto name={"heart-alt"} size={20} color={Colors[colorScheme ?? 'dark'].text} />)
                     }
                 </TouchableOpacity>
             </View>
@@ -232,7 +235,7 @@ const SingleStationDetails = () => {
                     <Text style={{
                         marginLeft: 5,
                         fontFamily: Outfit.SemiBold,
-                        color: Colors[colorScheme ?? 'dark'].text
+                        color: "#11181C"
                     }}>Open Now – 24 Hours</Text>
                 </View>
 
@@ -248,7 +251,7 @@ const SingleStationDetails = () => {
                     <Text style={{
                         marginLeft: 5,
                         fontFamily: Outfit.SemiBold,
-                        color: Colors[colorScheme ?? 'dark'].text
+                        color: "#11181C"
                     }}>{stationData?.averageRating} / 5 Rating</Text>
                 </View>
             </View>
@@ -286,7 +289,7 @@ const SingleStationDetails = () => {
                                 backgroundColor: Colors[colorScheme ?? 'dark'].tint,
                             },
                             tabBarStyle: {
-                                backgroundColor: "#fff",
+                                backgroundColor: Colors[colorScheme ?? 'dark'].background,
                             },
                         }}
                     >
@@ -306,7 +309,7 @@ const SingleStationDetails = () => {
                                 backgroundColor: Colors[colorScheme ?? 'dark'].tint
                             },
                             tabBarStyle: {
-                                backgroundColor: "#fff"
+                                backgroundColor: Colors[colorScheme ?? 'dark'].background
                             },
                         }}
                     >
@@ -327,7 +330,7 @@ const SingleStationDetails = () => {
                                 backgroundColor: Colors[colorScheme ?? 'dark'].tint
                             },
                             tabBarStyle: {
-                                backgroundColor: "#fff"
+                                backgroundColor: Colors[colorScheme ?? 'dark'].background
                             },
                         }}
                     >

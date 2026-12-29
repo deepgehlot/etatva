@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
 import ChargerHistoryCardSkeleton from "@/components/Skeleton/ChargingHistoryCardSkeleton";
@@ -10,7 +11,7 @@ import axios from "axios";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from "react-native";
+import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import {
     responsiveFontSize,
     responsiveHeight,
@@ -95,7 +96,7 @@ const History = () => {
     const getStatusColor = (status: string) => {
         switch (status.toUpperCase()) {
             case "FINISHED":
-                return { bg: "#E9FAF0", text: "#2ecc71" };
+                return { bg: "#E9FAF0", text: "#6a9d47" };
             case "REFUNDED":
                 return { bg: "#FFF4E6", text: "#FF9800" };
             case "failed":
@@ -168,7 +169,7 @@ const History = () => {
                             <Text
                                 style={{
                                     fontSize: 12,
-                                    color: "#666",
+                                    color: Colors[colorScheme ?? "dark"].icon,
                                     fontFamily: Outfit.Medium,
                                 }}
                             >
@@ -198,17 +199,17 @@ const History = () => {
                     style={{
                         flexDirection: "row",
                         alignItems: "center",
-                        backgroundColor: "#F8F9FA",
+                        backgroundColor: Colors[colorScheme ?? "dark"].secondaryBackground,
                         padding: 8,
                         borderRadius: 8,
                         marginBottom: 12,
                     }}
                 >
-                    <FontAwesome5 name="car" size={14} color="#666" />
+                    <FontAwesome5 name="car" size={14} color={Colors[colorScheme ?? "dark"].icon} />
                     <Text
                         style={{
                             fontSize: 13,
-                            color: "#333",
+                            color: Colors[colorScheme ?? "dark"].text,
                             marginLeft: 8,
                             fontFamily: Outfit.SemiBold,
                         }}
@@ -225,7 +226,7 @@ const History = () => {
                         <Text
                             style={{
                                 fontSize: 12,
-                                color: "#666",
+                                color: Colors[colorScheme ?? "dark"].icon,
                                 fontFamily: Outfit.Medium,
                             }}
                         >
@@ -248,7 +249,7 @@ const History = () => {
                         <Text
                             style={{
                                 fontSize: 12,
-                                color: "#666",
+                                color: Colors[colorScheme ?? "dark"].icon,
                                 fontFamily: Outfit.Medium,
                             }}
                         >
@@ -271,7 +272,7 @@ const History = () => {
                         <Text
                             style={{
                                 fontSize: 12,
-                                color: "#666",
+                                color: Colors[colorScheme ?? "dark"].icon,
                                 fontFamily: Outfit.Medium,
                             }}
                         >
@@ -295,7 +296,7 @@ const History = () => {
                             <Text
                                 style={{
                                     fontSize: 12,
-                                    color: "#666",
+                                    color: Colors[colorScheme ?? "dark"].icon,
                                     fontFamily: Outfit.Medium,
                                 }}
                             >
@@ -318,7 +319,7 @@ const History = () => {
                 <View
                     style={{
                         borderTopWidth: 1,
-                        borderTopColor: "#E0E0E0",
+                        borderTopColor: colorScheme === "dark" ? "#2D323B" : "#E0E0E0",
                         paddingTop: 12,
                         flexDirection: "row",
                         justifyContent: "space-between",
@@ -329,7 +330,7 @@ const History = () => {
                         <Text
                             style={{
                                 fontSize: 11,
-                                color: "#666",
+                                color: Colors[colorScheme ?? "dark"].icon,
                                 fontFamily: Outfit.Medium,
                                 marginBottom: 2,
                             }}
@@ -361,7 +362,7 @@ const History = () => {
                         <Text
                             style={{
                                 fontSize: 11,
-                                color: "#666",
+                                color: Colors[colorScheme ?? "dark"].icon,
                                 fontFamily: Outfit.Medium,
                             }}
                         >
@@ -372,7 +373,7 @@ const History = () => {
                 <View
                     style={{
                         borderTopWidth: 1,
-                        borderTopColor: "#E0E0E0",
+                        borderTopColor: colorScheme === "dark" ? "#2D323B" : "#E0E0E0",
                         paddingTop: 12,
                         flexDirection: "row",
                         justifyContent: "space-between",
@@ -396,7 +397,7 @@ const History = () => {
                             })
                         }} >
                         <Text style={{
-                            color: Colors[colorScheme ?? "dark"].background,
+                            color: "#fff",
                             fontFamily: Outfit.SemiBold,
                             fontSize: 14,
                         }}>Charge Again</Text>
@@ -410,7 +411,6 @@ const History = () => {
             style={{
                 paddingTop: inset.top,
                 backgroundColor: Colors[colorScheme ?? "dark"].secondaryBackground,
-                paddingBottom: 100,
                 flex: 1,
             }}
         >
@@ -426,6 +426,7 @@ const History = () => {
                 contentContainerStyle={{
                     flexGrow: 1,
                     paddingHorizontal: 10,
+                    paddingBottom: responsiveHeight(12),
                     width: responsiveWidth(100),
                     backgroundColor: Colors[colorScheme ?? "dark"].secondaryBackground,
                 }}
@@ -470,6 +471,7 @@ const History = () => {
                                 paddingHorizontal: 20,
                                 textAlign: "center",
                                 marginTop: 5,
+                                color: Colors[colorScheme ?? "dark"].text,
                             }}
                         >
                             Your list is empty right now. No history found.

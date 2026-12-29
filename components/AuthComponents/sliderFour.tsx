@@ -1,9 +1,10 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { Image, ImageBackground } from 'expo-image'
 import { LinearGradient } from "expo-linear-gradient"
 import React from 'react'
-import { Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 

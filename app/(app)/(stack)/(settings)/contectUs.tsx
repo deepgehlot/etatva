@@ -1,10 +1,11 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import ItemSeparator from '@/components/Setting/ItemSeparator'
 import SettingItem from '@/components/Setting/SettingItem'
 import SimpleHeader from '@/components/ui/SimpleHeader'
 import { Colors } from '@/constants/theme'
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons'
 import React from 'react'
-import { Linking, useColorScheme, View } from 'react-native'
+import { Linking, View } from 'react-native'
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -33,17 +34,17 @@ const ContectUS = () => {
                 marginTop: responsiveHeight(1),
             }} >
                 <SettingItem
-                    icon={<MaterialCommunityIcons name="email-outline" size={24} color="#222" />}
+                    icon={<MaterialCommunityIcons name="email-outline" size={24} color={Colors[colorScheme ?? 'dark'].text} />}
                     name="Email"
                     onPress={() => Linking.openURL("mailto:sales@matrios.in")} />
                 <ItemSeparator />
                 <SettingItem
-                    icon={<MaterialCommunityIcons name="whatsapp" size={24} color="#222" />}
+                    icon={<MaterialCommunityIcons name="whatsapp" size={24} color={Colors[colorScheme ?? 'dark'].text} />}
                     name="Whatsapp"
                     onPress={() => Linking.openURL("https://wa.me/+919929919936")} />
                 <ItemSeparator />
                 <SettingItem
-                    icon={<Ionicons name="chatbubbles-outline" size={24} color="#000" />}
+                    icon={<Ionicons name="chatbubbles-outline" size={24} color={Colors[colorScheme ?? 'dark'].text} />}
                     name="Message"
                     onPress={() => openMessagingApp("+919929919936")} />
             </View>

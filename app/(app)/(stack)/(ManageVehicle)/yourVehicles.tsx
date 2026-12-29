@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
 import { Outfit } from "@/constants/outfit";
@@ -15,7 +16,6 @@ import {
     FlatList,
     Text,
     TouchableOpacity,
-    useColorScheme,
     View,
 } from "react-native";
 import Modal from "react-native-modal";
@@ -159,6 +159,7 @@ const YourVehicles = () => {
                         style={{
                             height: "60%",
                             width: "60%",
+                            tintColor: Colors[colorScheme ?? "dark"].text,
                             transform: [
                                 {
                                     rotate: "180deg",
@@ -334,7 +335,7 @@ const YourVehicles = () => {
                                             style={{
                                                 fontFamily: Outfit.Medium,
                                                 fontSize: 14,
-                                                color: "#666",
+                                                color: Colors[colorScheme ?? "dark"].icon,
                                                 marginBottom: 12,
                                             }}
                                         >
@@ -429,7 +430,7 @@ const YourVehicles = () => {
                                             name="info"
                                             size={16}
                                             color={
-                                                isSelected ? Colors[colorScheme ?? "dark"].tint : "#555"
+                                                isSelected ? Colors[colorScheme ?? "dark"].tint : Colors[colorScheme ?? "dark"].icon
                                             }
                                         />
                                         <Text
@@ -438,7 +439,7 @@ const YourVehicles = () => {
                                                 fontSize: 14,
                                                 color: isSelected
                                                     ? Colors[colorScheme ?? "dark"].tint
-                                                    : "#555",
+                                                    : Colors[colorScheme ?? "dark"].icon,
                                             }}
                                         >
                                             Details
@@ -462,7 +463,7 @@ const YourVehicles = () => {
                                             paddingVertical: 14,
                                             backgroundColor: isSelected
                                                 ? `${Colors[colorScheme ?? "dark"].tint}08`
-                                                : "#fff",
+                                                : Colors[colorScheme ?? "dark"].background,
                                             flexDirection: "row",
                                             alignItems: "center",
                                             justifyContent: "center",
@@ -590,7 +591,7 @@ const YourVehicles = () => {
                         style={{
                             fontSize: 16,
                             fontFamily: Outfit.Medium,
-                            color: "#666",
+                            color: Colors[colorScheme ?? "dark"].icon,
                             textAlign: "center",
                             marginBottom: 24,
                             lineHeight: 22,
@@ -608,7 +609,7 @@ const YourVehicles = () => {
                                 paddingVertical: 14,
                                 borderRadius: 12,
                                 borderWidth: 1,
-                                borderColor: "#ddd",
+                                borderColor: colorScheme === "dark" ? "#2D323B" : "#ddd",
                                 alignItems: "center",
                             }}
                         >

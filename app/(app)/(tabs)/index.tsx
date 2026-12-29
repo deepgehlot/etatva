@@ -11,7 +11,8 @@ import axios from "axios";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
 import React, { useCallback, useState } from "react";
-import { Text, TouchableOpacity, useColorScheme, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import {
   responsiveHeight,
   responsiveWidth,
@@ -24,6 +25,8 @@ const index = () => {
   const { user, setUser } = useUserStore();
   const { isFilterSheetOpen, setIsFilterSheetOpen } = useUIStore();
   const [SessionData, setSessionData] = useState<any>(null);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const selectedVehicle = useUserVehiclesStore(state => state.selectedVehicle)
 
   const GetChargingSession = async () => {
@@ -83,12 +86,20 @@ const index = () => {
     setIsFilterSheetOpen(true);
   };
 
+  const handleRefreshHome = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    setRefreshTrigger((prev) => prev + 1);
+    await Promise.all([GetUserProfile(), GetChargingSession()]);
+    setIsRefreshing(false);
+  };
+
   return (
     <View
       style={{
         justifyContent: "flex-start",
         alignItems: "center",
-        backgroundColor: "#fff",
+        backgroundColor: Colors[colorScheme ?? "dark"].background,
         paddingTop: inset.top,
         flex: 1,
         position: "relative",
@@ -208,7 +219,7 @@ const index = () => {
             borderWidth: 3,
             borderColor: Colors[colorScheme ?? "dark"].background,
             position: "absolute",
-            backgroundColor: "#ffffff",
+            backgroundColor: Colors[colorScheme ?? "dark"].background,
             alignSelf: "center",
             top: -25,
             width: "90%",
@@ -356,7 +367,36 @@ const index = () => {
           </Text>
         </TouchableOpacity>
 
-        <ReactNativeMap />
+        <TouchableOpacity
+          onPress={handleRefreshHome}
+          disabled={isRefreshing}
+          style={{
+            position: "absolute",
+            right: responsiveWidth(5),
+            top: responsiveHeight(11.5),
+            backgroundColor: Colors[colorScheme ?? "dark"].background,
+            zIndex: 10,
+            borderRadius: 30,
+            padding: 10,
+            justifyContent: "center",
+            alignItems: "center",
+            elevation: 8,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 4,
+            borderWidth: 2,
+            borderColor: Colors[colorScheme ?? "dark"].tint,
+          }}
+        >
+          <MaterialCommunityIcons
+            name="refresh"
+            size={20}
+            color={Colors[colorScheme ?? "dark"].tint}
+          />
+        </TouchableOpacity>
+
+        <ReactNativeMap refreshTrigger={refreshTrigger} />
       </View>
     </View>
   );

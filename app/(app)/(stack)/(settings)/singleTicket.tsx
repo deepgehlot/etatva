@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import SimpleHeader from '@/components/ui/SimpleHeader'
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
@@ -11,7 +12,6 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    useColorScheme,
     View
 } from 'react-native'
 import {

@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, updateToken } from "@/API/API";
 import { useExpiryTimer } from "@/components/CommonFunctions/useExpiryTimer";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
@@ -5,6 +6,11 @@ import { Outfit } from "@/constants/outfit";
 import { Colors } from "@/constants/theme";
 import useUserStore from "@/store/auth.store";
 import { useUserVehiclesStore } from "@/store/useUserVehicles.store";
+import {
+  retrieveVerificationCode,
+  startSmsHandling,
+} from "@eabdullazyanov/react-native-sms-user-consent";
+import { useSMSRetriever } from "@ebrimasamba/react-native-sms-retriever";
 import { AntDesign } from "@expo/vector-icons";
 import BottomSheet, {
   BottomSheetBackdrop,
@@ -14,15 +20,16 @@ import BottomSheet, {
 import axios from "axios";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Keyboard,
+  Linking,
   NativeSyntheticEvent,
+  Platform,
   Text,
   TextInput,
   TouchableOpacity,
-  useColorScheme,
   View,
 } from "react-native";
 import {
@@ -51,6 +58,7 @@ const Login = () => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const snapPoints = useMemo(() => ["50%"], []);
   const inputRefs = useRef<(TextInput | null)[]>([]);
+  const stopSmsConsentRef = useRef<(() => void) | null>(null);
 
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [mobileNumber, setMobileNumber] = useState("");
@@ -58,12 +66,50 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [VerifyLoading, setVerifyLoading] = useState(false);
 
+  const fillOtpCode = useCallback((otpText: string) => {
+    const digits = otpText.replace(/\D/g, "").slice(0, 6).split("");
+    if (digits.length === 0) return;
+    const nextCode = ["", "", "", "", "", ""];
+    digits.forEach((d, idx) => {
+      nextCode[idx] = d;
+    });
+    setCode(nextCode);
+    const focusIndex = Math.min(digits.length - 1, 5);
+    inputRefs.current[focusIndex]?.focus();
+  }, []);
+
+  const { startListening, stopListening, appHash } = useSMSRetriever({
+    onSuccess: (otp) => {
+      fillOtpCode(otp);
+    },
+    onError: (err) => {
+      console.log("SMS Retriever:", err?.type, err?.message);
+    },
+  });
+
+  useEffect(() => {
+    if (appHash) {
+      console.log("SMS Retriever App Hash:", appHash);
+    }
+    return () => {
+      stopListening();
+      stopSmsConsentRef.current?.();
+      stopSmsConsentRef.current = null;
+    };
+  }, [appHash, stopListening]);
+
   const handleChange = (text: string, index: number) => {
+    const digits = text.replace(/\D/g, "");
+    if (digits.length > 1) {
+      fillOtpCode(digits);
+      return;
+    }
+
     const newCode = [...code];
-    newCode[index] = text.slice(-1);
+    newCode[index] = digits;
     setCode(newCode);
 
-    if (text && index < code.length - 1) {
+    if (digits && index < code.length - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   };
@@ -101,7 +147,24 @@ const Login = () => {
         );
         startTimer();
         setIsBottomSheetVisible(true);
-        bottomSheetRef.current?.snapToIndex(1);
+        bottomSheetRef.current?.snapToIndex(0);
+        setTimeout(() => {
+          inputRefs.current[0]?.focus();
+        }, 300);
+        if (Platform.OS === "android") {
+          stopSmsConsentRef.current?.();
+          stopSmsConsentRef.current = startSmsHandling((event) => {
+            if (event?.sms) {
+              const extractedOtp = retrieveVerificationCode(event.sms, 6);
+              if (extractedOtp) {
+                fillOtpCode(extractedOtp);
+              }
+            }
+          });
+          startListening().catch((err) =>
+            console.log("SMS listener start error:", err),
+          );
+        }
       }
       setLoading(false);
     } catch (error) {
@@ -218,7 +281,7 @@ const Login = () => {
         style={{
           justifyContent: "flex-start",
           alignItems: "center",
-          backgroundColor: "#fff",
+          backgroundColor: Colors[colorScheme ?? "dark"].background,
           paddingTop: inset.top,
           position: "relative",
           flex: 1,
@@ -337,7 +400,7 @@ const Login = () => {
               flexDirection: "row",
               alignItems: "center",
               borderWidth: 1,
-              borderColor: "#E0E0E0",
+              borderColor: colorScheme === "dark" ? "#2D323B" : "#E0E0E0",
               borderRadius: 30,
               width: "90%",
               paddingHorizontal: 15,
@@ -367,7 +430,7 @@ const Login = () => {
               style={{
                 flex: 1,
                 fontSize: 16,
-                color: "#000",
+                color: Colors[colorScheme ?? "dark"].text,
               }}
             />
           </View>
@@ -415,7 +478,9 @@ const Login = () => {
             <Text style={{ color: "#666", fontSize: 14 }}>
               Ignite your journey{" "}
             </Text>
-            <TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => Linking.openURL("https://matrios.in/")}
+            >
               <Text
                 style={{
                   color: Colors[colorScheme ?? "dark"].tint,
@@ -437,6 +502,7 @@ const Login = () => {
         snapPoints={snapPoints}
         index={-1}
         backgroundStyle={{
+          backgroundColor: Colors[colorScheme ?? "dark"].background,
           borderTopLeftRadius: 60,
           borderTopRightRadius: 60,
           elevation: 30,
@@ -468,7 +534,7 @@ const Login = () => {
           <Text
             style={{
               textAlign: "center",
-              color: "#333",
+              color: Colors[colorScheme ?? "dark"].icon,
               marginBottom: responsiveHeight(2),
               fontFamily: Outfit.Regular,
               fontSize: responsiveFontSize(1.6),
@@ -497,13 +563,16 @@ const Login = () => {
                 onChangeText={(text: any) => handleChange(text, index)}
                 onKeyPress={(e: any) => handleKeyPress(e, index)}
                 keyboardType="numeric"
-                maxLength={1}
+                autoComplete="sms-otp"
+                textContentType="oneTimeCode"
+                importantForAutofill="yes"
+                maxLength={6}
                 style={{
                   width: responsiveWidth(12),
                   height: responsiveHeight(7),
                   borderRadius: 15,
-                  backgroundColor: value ? "#2ECC71" : "#F0F0F0",
-                  color: value ? "#fff" : "#000",
+                  backgroundColor: value ? "#6a9d47" : (colorScheme === "dark" ? "#2A2E35" : "#F0F0F0"),
+                  color: value ? "#fff" : Colors[colorScheme ?? "dark"].text,
                   textAlign: "center",
                   fontSize: responsiveFontSize(2.5),
                   fontWeight: "600",
@@ -602,7 +671,7 @@ const Login = () => {
             ) : (
               <Text
                 style={{
-                  color: Colors[colorScheme ?? "dark"].background,
+                  color: "#fff",
                   fontFamily: Outfit.SemiBold,
                   fontSize: responsiveFontSize(2.2),
                   marginRight: 8,

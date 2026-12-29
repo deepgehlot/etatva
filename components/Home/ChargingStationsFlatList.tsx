@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { MapMarkerInterface } from '@/types/markersInMap'
@@ -9,7 +10,6 @@ import {
     FlatList,
     Text,
     TouchableOpacity,
-    useColorScheme,
     View,
     ViewToken
 } from 'react-native'
@@ -55,7 +55,7 @@ const ChargingStationsFlatList = forwardRef<FlatList, { data: MapMarkerInterface
                 }
             })}
             style={{
-                backgroundColor: '#fff',
+                backgroundColor: Colors[colorScheme ?? 'dark'].background,
                 borderRadius: 15,
                 padding: 20,
                 shadowColor: '#000',
@@ -66,24 +66,35 @@ const ChargingStationsFlatList = forwardRef<FlatList, { data: MapMarkerInterface
                 width: CARD_WIDTH,
                 marginBottom: responsiveHeight(2)
             }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 20 }}>
-                <Text style={{ fontSize: 18, fontFamily: Outfit.Bold }}>{item?.name}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                <Text
+                    numberOfLines={1}
+                    style={{
+                        flex: 1,
+                        fontSize: 18,
+                        fontFamily: Outfit.Bold,
+                        color: Colors[colorScheme ?? 'dark'].text,
+                    }}
+                >
+                    {item?.name}
+                </Text>
                 <View
                     style={{
                         backgroundColor: item?.isAvailable ? Colors[colorScheme ?? 'dark'].tint : Colors[colorScheme ?? 'dark'].error,
-                        paddingHorizontal: 12,
+                        paddingHorizontal: 10,
                         paddingVertical: 6,
                         borderRadius: 20,
+                        flexShrink: 0,
                     }}>
-                    <Text style={{ color: 'white', fontFamily: Outfit.SemiBold, fontSize: 13 }}>{item?.isAvailable ? "AVAILABLE" : "UNAVAILABLE"}</Text>
+                    <Text style={{ color: 'white', fontFamily: Outfit.SemiBold, fontSize: 12 }}>{item?.isAvailable ? "AVAILABLE" : "UNAVAILABLE"}</Text>
                 </View>
             </View>
 
-            <View style={{ height: 2, backgroundColor: '#eee', marginVertical: 15 }} />
+            <View style={{ height: 2, backgroundColor: colorScheme === 'dark' ? '#2D323B' : '#eee', marginVertical: 15 }} />
 
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Entypo name="location-pin" size={20} color="black" />
-                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium }}>{item?.location}</Text>
+                <Entypo name="location-pin" size={20} color={Colors[colorScheme ?? 'dark'].text} />
+                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium, color: Colors[colorScheme ?? 'dark'].text }}>{item?.location}</Text>
             </View>
 
             {/* <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -91,13 +102,13 @@ const ChargingStationsFlatList = forwardRef<FlatList, { data: MapMarkerInterface
                 <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium }}>Up to {item?.price_per_unit}kw</Text>
             </View> */}
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <MaterialIcons name="currency-rupee" size={20} color="#37fa15ff" />
-                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium }}>Per unit ₹{item?.pricePerUnit}</Text>
+                <MaterialIcons name="currency-rupee" size={20} color="#6a9d47" />
+                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium, color: Colors[colorScheme ?? 'dark'].text }}>Per unit ₹{item?.pricePerUnit}</Text>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <MaterialCommunityIcons name="map-marker-distance" size={20} color="#facc15" />
-                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium }}>Distance {item?.distanceKm?.toFixed(2)}km</Text>
+                <Text style={{ marginLeft: 5, fontSize: 16, fontFamily: Outfit.Medium, color: Colors[colorScheme ?? 'dark'].text }}>Distance {item?.distanceKm?.toFixed(2)}km</Text>
             </View>
         </TouchableOpacity>
     )
@@ -121,7 +132,8 @@ const ChargingStationsFlatList = forwardRef<FlatList, { data: MapMarkerInterface
                 showsHorizontalScrollIndicator={false}
                 snapToInterval={CARD_WIDTH + SPACING}
                 decelerationRate="fast"
-                snapToAlignment="center"
+                snapToAlignment="start"
+                disableIntervalMomentum={true}
                 pagingEnabled={false}
                 contentContainerStyle={{
                     paddingHorizontal: (SCREEN_WIDTH - CARD_WIDTH) / 2,

@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import SimpleHeader from '@/components/ui/SimpleHeader'
@@ -10,7 +11,7 @@ import { Image } from 'expo-image'
 import * as ImagePicker from 'expo-image-picker'
 import { router } from 'expo-router'
 import React, { useState } from 'react'
-import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from 'react-native-simple-toast'
@@ -192,7 +193,7 @@ const EditProfile = () => {
 
                     <Text style={{
                         fontSize: responsiveFontSize(1.8),
-                        color: '#666',
+                        color: Colors[colorScheme ?? 'dark'].icon,
                         fontFamily: Outfit.Regular,
                         textAlign: 'center',
                     }}>
@@ -217,18 +218,18 @@ const EditProfile = () => {
                     <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        backgroundColor: '#fff',
+                        backgroundColor: Colors[colorScheme ?? 'dark'].background,
                         borderRadius: 15,
                         paddingHorizontal: 15,
                         height: 55,
                         borderWidth: 1,
-                        borderColor: '#E0E0E0',
+                        borderColor: colorScheme === 'dark' ? '#2D323B' : '#E0E0E0',
                         shadowColor: Colors[colorScheme ?? "dark"].text,
                         shadowOpacity: 0.05,
                         shadowRadius: 5,
                         elevation: 2,
                     }}>
-                        <Feather name="user" size={20} color="#666" style={{ marginRight: 10 }} />
+                        <Feather name="user" size={20} color={Colors[colorScheme ?? 'dark'].icon} style={{ marginRight: 10 }} />
                         <TextInput
                             placeholder="Enter your username"
                             placeholderTextColor="#999"

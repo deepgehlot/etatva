@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import { timeAgo } from '@/components/CommonFunctions/useTimeAgo'
@@ -10,7 +11,7 @@ import axios from 'axios'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import React, { useEffect, useState } from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from "react-native-simple-toast"
@@ -126,9 +127,7 @@ const AllTicket = () => {
                         height: 44,
                         justifyContent: 'center',
                         alignItems: 'center',
-                        position: "absolute",
                         backgroundColor: Colors[colorScheme ?? 'dark'].tint,
-                        right: 15
                     }}>
                     <Feather name="plus" size={24} color="white" />
                 </TouchableOpacity>

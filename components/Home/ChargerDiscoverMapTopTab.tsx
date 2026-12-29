@@ -1,10 +1,11 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { Entypo, MaterialIcons } from '@expo/vector-icons'
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import React from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 
 const ChargerDiscoverMapTopTab = () => {

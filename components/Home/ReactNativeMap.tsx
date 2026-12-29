@@ -1,5 +1,6 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
-import { CustomMapStyle } from "@/constants/mapStyling";
+import { CustomMapStyle, DarkMapStyle } from "@/constants/mapStyling";
 import { Outfit } from "@/constants/outfit";
 import { Colors } from "@/constants/theme";
 import useUIStore from "@/store/ui.store";
@@ -15,7 +16,6 @@ import {
     Platform,
     StyleSheet,
     Text,
-    useColorScheme,
     View,
 } from "react-native";
 import MapView, { Callout, Marker, PROVIDER_DEFAULT, PROVIDER_GOOGLE } from "react-native-maps";
@@ -24,7 +24,7 @@ import Toast from "react-native-simple-toast";
 import { useHandleError } from "../CommonFunctions/useHandleError";
 import ChargingStationsFlatList from "./ChargingStationsFlatList";
 
-const ReactNativeMap = () => {
+const ReactNativeMap = ({ refreshTrigger = 0 }: { refreshTrigger?: number }) => {
     const colorScheme = useColorScheme();
     const mapRef = useRef<MapView>(null);
     const flatListRef = useRef<any>(null);
@@ -124,6 +124,16 @@ const ReactNativeMap = () => {
     useEffect(() => {
         GetCurrentLocation();
     }, []);
+
+    useEffect(() => {
+        if (refreshTrigger > 0) {
+            if (myLocation) {
+                GetChargersNearMe();
+            } else {
+                GetCurrentLocation();
+            }
+        }
+    }, [refreshTrigger]);
 
     useEffect(() => {
         if (myLocation) {
@@ -233,9 +243,9 @@ const ReactNativeMap = () => {
             <MapView
                 ref={mapRef}
                 provider={Platform?.OS === "ios" ? PROVIDER_DEFAULT : PROVIDER_GOOGLE}
-                customMapStyle={CustomMapStyle}
+                customMapStyle={colorScheme === "dark" ? DarkMapStyle : CustomMapStyle}
                 loadingEnabled
-                userInterfaceStyle={"light"}
+                userInterfaceStyle={colorScheme === "dark" ? "dark" : "light"}
                 onMapLoaded={() => {
                     console.log("Loaded");
                     setShowMap(true);

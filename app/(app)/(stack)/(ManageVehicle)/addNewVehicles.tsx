@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from "@/API/API";
 import { useHandleError } from "@/components/CommonFunctions/useHandleError";
 import AddVehicleTopTab from "@/components/Home/AddVehicleTopTab";
@@ -30,7 +31,6 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  useColorScheme,
   View,
 } from "react-native";
 import {
@@ -393,6 +393,7 @@ const AddNewVehicles = () => {
         snapPoints={snapPoints}
         index={-1}
         backgroundStyle={{
+          backgroundColor: Colors[colorScheme ?? "dark"].background,
           borderTopLeftRadius: 60,
           borderTopRightRadius: 60,
           elevation: 30,
@@ -425,7 +426,7 @@ const AddNewVehicles = () => {
           <Text
             style={{
               textAlign: "center",
-              color: "#333",
+              color: Colors[colorScheme ?? "dark"].icon,
               marginBottom: 15,
               fontFamily: Outfit.Regular,
               fontSize: responsiveFontSize(1.7),
@@ -451,23 +452,23 @@ const AddNewVehicles = () => {
             <BottomSheetTextInput
               value={vehicleRegistrationNumber}
               onChangeText={setVehicleRegistrationNumber}
+              autoCapitalize="characters"
+              autoCorrect={false}
+              spellCheck={false}
               style={{
-                width: "100%",
+                flex: 1,
                 height: 60,
                 borderRadius: 50,
                 textAlign: "center",
                 fontSize: 15,
-                color: "#000",
-                marginHorizontal: 8,
+                color: Colors[colorScheme ?? "dark"].text,
                 fontWeight: "600",
                 borderWidth: 1,
                 borderColor: "#aaa",
                 fontFamily: Outfit.Medium,
-                textTransform: "uppercase",
               }}
-              cursorColor="transparent"
               placeholder="Add Vehicle Number"
-              placeholderTextColor={"#555"}
+              placeholderTextColor={Colors[colorScheme ?? "dark"].icon}
             />
           </View>
           <Text
@@ -505,7 +506,7 @@ const AddNewVehicles = () => {
             ) : (
               <Text
                 style={{
-                  color: Colors[colorScheme ?? "dark"].background,
+                  color: "#fff",
                   fontFamily: Outfit.SemiBold,
                   fontSize: 18,
                   marginRight: 8,
@@ -538,6 +539,7 @@ const AddNewVehicles = () => {
         snapPoints={snapPoints}
         index={-1}
         backgroundStyle={{
+          backgroundColor: Colors[colorScheme ?? "dark"].background,
           borderTopLeftRadius: 60,
           borderTopRightRadius: 60,
           elevation: 30,
@@ -604,7 +606,7 @@ const AddNewVehicles = () => {
           >
             <Text
               style={{
-                color: Colors[colorScheme ?? "dark"].background,
+                color: "#fff",
                 fontFamily: Outfit.SemiBold,
                 fontSize: 18,
                 marginRight: 8,

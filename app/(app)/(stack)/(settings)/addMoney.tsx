@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API'
 import { useHandleError } from '@/components/CommonFunctions/useHandleError'
 import SimpleHeader from '@/components/ui/SimpleHeader'
@@ -8,7 +9,7 @@ import axios from 'axios'
 import { ImageBackground } from 'expo-image'
 import { router, useLocalSearchParams } from 'expo-router'
 import React, { useEffect, useState } from 'react'
-import { ActivityIndicator, Text, TextInput, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -20,6 +21,7 @@ const AddMoney = () => {
 
     const [amount, setAmount] = useState('')
     const [isLoading, setIsLoading] = useState(false)
+    const predefinedAmounts = ['100', '200', '500', '1000']
 
     useEffect(() => {
         if (params.amount) {
@@ -78,7 +80,7 @@ const AddMoney = () => {
 
     return (
         <ImageBackground
-            source={require("@/assets/images/SVG/endless-constellation.svg")}
+            source={colorScheme === 'dark' ? undefined : require("@/assets/images/SVG/endless-constellation.svg")}
             contentFit='cover'
             style={{ flex: 1, backgroundColor: Colors[colorScheme ?? 'dark'].secondaryBackground, paddingTop: inset.top }}>
             <SimpleHeader name='Add Money' />
@@ -147,6 +149,49 @@ const AddMoney = () => {
                     />
                 </View>
 
+                <View
+                    style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        marginBottom: 20,
+                    }}
+                >
+                    {predefinedAmounts.map((preset) => {
+                        const isSelected = amount === preset
+                        return (
+                            <TouchableOpacity
+                                key={preset}
+                                onPress={() => setAmount(preset)}
+                                style={{
+                                    flex: 1,
+                                    paddingVertical: 10,
+                                    borderRadius: 8,
+                                    borderWidth: 1.5,
+                                    borderColor: Colors[colorScheme ?? 'dark'].tint,
+                                    backgroundColor: isSelected
+                                        ? Colors[colorScheme ?? 'dark'].tint
+                                        : Colors[colorScheme ?? 'dark'].background,
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                }}
+                            >
+                                <Text
+                                    style={{
+                                        fontFamily: Outfit.SemiBold,
+                                        fontSize: 15,
+                                        color: isSelected
+                                            ? Colors[colorScheme ?? 'dark'].background
+                                            : Colors[colorScheme ?? 'dark'].tint,
+                                    }}
+                                >
+                                    ₹{preset}
+                                </Text>
+                            </TouchableOpacity>
+                        )
+                    })}
+                </View>
+
                 <TouchableOpacity
                     style={{
                         backgroundColor: Colors[colorScheme ?? 'dark'].tint,
@@ -161,7 +206,7 @@ const AddMoney = () => {
                     ) : (
                         <Text
                             style={{
-                                color: Colors[colorScheme ?? 'dark'].background,
+                                color: "#fff",
                                 fontSize: 16,
                                 fontWeight: '600',
                             }}

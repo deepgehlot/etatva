@@ -1,8 +1,9 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import SimpleHeader from '@/components/ui/SimpleHeader';
 import { Outfit } from '@/constants/outfit';
 import { Colors } from '@/constants/theme';
 import React, { useRef, useState } from 'react';
-import { Animated, Easing, ScrollView, Text, TouchableOpacity, useColorScheme, View } from 'react-native';
+import { Animated, Easing, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { responsiveHeight } from 'react-native-responsive-dimensions';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -70,7 +71,7 @@ const AccordionItem = ({ item, index, expandedIndex, setExpandedIndex }: any) =>
     return (
         <View
             style={{
-                backgroundColor: '#fff',
+                backgroundColor: Colors[colorScheme ?? 'dark'].background,
                 borderRadius: 5,
                 marginVertical: 6,
                 marginHorizontal: 10,
@@ -124,7 +125,7 @@ const AccordionItem = ({ item, index, expandedIndex, setExpandedIndex }: any) =>
                 >
                     <Text
                         style={{
-                            color: '#444',
+                            color: Colors[colorScheme ?? 'dark'].icon,
                             fontSize: 14,
                             paddingBottom: responsiveHeight(1.5),
                             fontFamily: Outfit.Regular
@@ -147,9 +148,10 @@ const FAQ = () => {
         <View style={{ flex: 1, backgroundColor: Colors[colorScheme ?? 'dark'].background, paddingTop: inset.top }}>
             <SimpleHeader name='FAQ' />
             <ScrollView
+                showsVerticalScrollIndicator={false}
                 style={{
                     flex: 1,
-                    backgroundColor: '#f8f8f8',
+                    backgroundColor: Colors[colorScheme ?? 'dark'].secondaryBackground,
                     paddingVertical: 10,
                 }}
             >

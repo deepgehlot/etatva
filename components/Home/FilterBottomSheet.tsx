@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from "@/constants/outfit";
 import { Colors } from "@/constants/theme";
 import useUIStore from "@/store/ui.store";
@@ -26,7 +27,6 @@ import {
     StyleSheet,
     Text,
     TouchableOpacity,
-    useColorScheme,
     View,
 } from "react-native";
 import {
@@ -131,7 +131,7 @@ const FilterBottomSheet = forwardRef<BottomSheet, FilterBottomSheetProps>(
         const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({
             radiusKm: 5,
             chargerType: "",
-            status: "AVAILABLE",
+            status: "",
             onlyFavorites: false,
         });
 
@@ -245,7 +245,7 @@ const FilterBottomSheet = forwardRef<BottomSheet, FilterBottomSheetProps>(
         const renderHeader = () => (
             <View style={styles.headerContainer}>
                 <TouchableOpacity onPress={onClose}>
-                    <Feather name="arrow-left" size={24} color="black" />
+                    <Feather name="arrow-left" size={24} color={Colors[colorScheme ?? "dark"].text} />
                 </TouchableOpacity>
                 <Text
                     style={[
@@ -461,7 +461,6 @@ const FilterBottomSheet = forwardRef<BottomSheet, FilterBottomSheetProps>(
                     {renderHeader()}
                     <ItemSeparator
                         styles={{
-                            backgroundColor: "#ddd",
                             width: "100%",
                         }}
                     />

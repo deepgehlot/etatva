@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { AllAPI, token } from '@/API/API';
 import { useHandleError } from '@/components/CommonFunctions/useHandleError';
 import SimpleHeader from '@/components/ui/SimpleHeader';
@@ -9,7 +10,7 @@ import axios from 'axios';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native';
+import { FlatList, Text, TouchableOpacity, View } from 'react-native';
 import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from "react-native-simple-toast";
@@ -78,7 +79,7 @@ const FavoriteStationsList = () => {
                 style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    backgroundColor: '#fff',
+                    backgroundColor: Colors[colorScheme ?? "dark"].background,
                     borderRadius: 16,
                     padding: 12,
                     shadowColor: Colors[colorScheme ?? "dark"].text,
@@ -99,18 +100,18 @@ const FavoriteStationsList = () => {
                             width: 48,
                             height: 48,
                             borderRadius: 24,
-                            backgroundColor: '#2ecc71',
+                            backgroundColor: '#6a9d47',
                             justifyContent: 'center',
                             alignItems: 'center',
                         }}
                     >
-                        <FontAwesome5 name="gas-pump" size={24} color="#fff" />
+                        <FontAwesome5 name="charging-station" size={22} color="#fff" />
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <FontAwesome5 name="plug" size={12} color="#222" />
+                        <FontAwesome5 name="plug" size={12} color={Colors[colorScheme ?? "dark"].text} />
                         <Text style={{
                             fontSize: 12,
-                            color: '#222',
+                            color: Colors[colorScheme ?? "dark"].text,
                             marginLeft: 3,
                             fontFamily: Outfit.SemiBold
                         }}>
@@ -130,7 +131,7 @@ const FavoriteStationsList = () => {
                         <Text
                             style={{
                                 backgroundColor: '#E9FAF0',
-                                color: '#2ecc71',
+                                color: '#6a9d47',
                                 fontSize: 12,
                                 fontFamily: Outfit.SemiBold,
                                 paddingHorizontal: 10,
@@ -159,7 +160,7 @@ const FavoriteStationsList = () => {
                                 gap: 5
                             }}
                         >
-                            <FontAwesome6 name="location-dot" size={12} color="black" />
+                            <FontAwesome6 name="location-dot" size={12} color={Colors[colorScheme ?? "dark"].text} />
                             <Text style={{
                                 fontSize: 12,
                                 color: Colors[colorScheme ?? "dark"].text,
@@ -218,7 +219,8 @@ const FavoriteStationsList = () => {
                         fontSize: responsiveFontSize(1.9),
                         paddingHorizontal: 20,
                         textAlign: "center",
-                        marginTop: 5
+                        marginTop: 5,
+                        color: Colors[colorScheme ?? "dark"].text,
                     }} >Your list is empty right now. No favorite stations found.</Text>
                 </View>
             )}

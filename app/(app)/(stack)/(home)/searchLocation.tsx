@@ -1,18 +1,20 @@
-import { AllAPI, token } from '@/API/API'
-import { useHandleError } from '@/components/CommonFunctions/useHandleError'
-import SimpleHeader from '@/components/ui/SimpleHeader'
-import { Outfit } from '@/constants/outfit'
-import { Colors } from '@/constants/theme'
-import { MapMarkerInterface } from '@/types/markersInMap'
-import { FontAwesome5, Ionicons } from '@expo/vector-icons'
-import { useDebounce } from "@uidotdev/usehooks"
-import axios from 'axios'
-import { router } from 'expo-router'
-import React, { useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, useColorScheme, View } from 'react-native'
-import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Toast from 'react-native-simple-toast'
+import { AllAPI, token } from '@/API/API';
+import { useHandleError } from '@/components/CommonFunctions/useHandleError';
+import SimpleHeader from '@/components/ui/SimpleHeader';
+import { Outfit } from '@/constants/outfit';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+import { MapMarkerInterface } from '@/types/markersInMap';
+import { FontAwesome5, Ionicons } from '@expo/vector-icons';
+import { useDebounce } from "@uidotdev/usehooks";
+import axios from 'axios';
+import * as Location from 'expo-location';
+import { router } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { responsiveFontSize, responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Toast from 'react-native-simple-toast';
 
 const SearchLocation = () => {
     const colorScheme = useColorScheme()
@@ -23,6 +25,30 @@ const SearchLocation = () => {
 
     const [data, setData] = useState<MapMarkerInterface[] | null>([])
     const [loading, setLoading] = useState(false)
+    const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null)
+
+    useEffect(() => {
+        const loadLocation = async () => {
+            try {
+                let { status: permStatus } = await Location.getForegroundPermissionsAsync()
+                if (permStatus !== 'granted') {
+                    const req = await Location.requestForegroundPermissionsAsync()
+                    permStatus = req.status
+                }
+                if (permStatus !== 'granted') return
+                const lastKnown = await Location.getLastKnownPositionAsync()
+                if (lastKnown?.coords) {
+                    setCoords({ latitude: lastKnown.coords.latitude, longitude: lastKnown.coords.longitude })
+                    return
+                }
+                const current = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
+                setCoords({ latitude: current.coords.latitude, longitude: current.coords.longitude })
+            } catch (err) {
+                console.log('Search location fetch error:', err)
+            }
+        }
+        loadLocation()
+    }, [])
 
     // --- Filter State ---
     const [radiusKm, setRadiusKm] = useState(5)
@@ -40,6 +66,10 @@ const SearchLocation = () => {
             radiusKm: radius,
         }
 
+        if (coords) {
+            queryParams.lat = coords.latitude;
+            queryParams.lng = coords.longitude;
+        }
         if (type) queryParams.chargerType = type;
         if (stat) queryParams.status = stat;
         if (fav) queryParams.onlyFavorites = true;
@@ -76,7 +106,7 @@ const SearchLocation = () => {
 
     useEffect(() => {
         GetChargersBySearch(debouncedSearchQuery, radiusKm, chargerType, status, onlyFavorites)
-    }, [debouncedSearchQuery, radiusKm, chargerType, status, onlyFavorites])
+    }, [debouncedSearchQuery, radiusKm, chargerType, status, onlyFavorites, coords])
 
 
     function ChargerCard({ item }: {
@@ -94,7 +124,7 @@ const SearchLocation = () => {
                 style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    backgroundColor: '#fff',
+                    backgroundColor: Colors[colorScheme ?? "dark"].background,
                     borderRadius: 16,
                     padding: 12,
                     shadowColor: Colors[colorScheme ?? "dark"].text,
@@ -114,12 +144,12 @@ const SearchLocation = () => {
                             width: 48,
                             height: 48,
                             borderRadius: 24,
-                            backgroundColor: '#2ecc71',
+                            backgroundColor: '#6a9d47',
                             justifyContent: 'center',
                             alignItems: 'center',
                         }}
                     >
-                        <FontAwesome5 name="gas-pump" size={24} color="#fff" />
+                        <FontAwesome5 name="charging-station" size={22} color="#fff" />
                     </View>
                     <Text style={{ color: Colors[colorScheme ?? "dark"].text, fontFamily: Outfit.Bold, fontSize: responsiveFontSize(1.2) }}>
                         {item?.chargerType}
@@ -138,7 +168,7 @@ const SearchLocation = () => {
                         <Text
                             style={{
                                 backgroundColor: '#E9FAF0',
-                                color: '#2ecc71',
+                                color: '#6a9d47',
                                 fontSize: 11,
                                 fontFamily: Outfit.SemiBold,
                                 paddingHorizontal: 10,

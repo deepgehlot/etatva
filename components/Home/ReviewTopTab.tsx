@@ -1,22 +1,24 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Outfit } from '@/constants/outfit'
 import { Colors } from '@/constants/theme'
 import { SingleChargerReviewsType } from '@/types/singleChargerType'
 import { AntDesign, FontAwesome, Ionicons } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import React from 'react'
-import { FlatList, Text, TouchableOpacity, useColorScheme, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { responsiveFontSize, responsiveHeight } from 'react-native-responsive-dimensions'
 
 const ReViewItem = ({ item }: {
     item: SingleChargerReviewsType
 }) => {
+    const colorScheme = useColorScheme()
     return (
         <View style={{
             borderWidth: 1,
-            borderColor: '#A8D5E2',
+            borderColor: colorScheme === 'dark' ? '#2D323B' : '#A8D5E2',
             borderRadius: 12,
             padding: 16,
-            backgroundColor: '#fff',
+            backgroundColor: Colors[colorScheme ?? 'dark'].background,
             flexDirection: 'row',
             alignItems: 'center'
         }}>
@@ -35,13 +37,36 @@ const ReViewItem = ({ item }: {
             </View>
 
             <View style={{ flex: 1 }}>
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: 4,
+                    gap: 8,
+                }}>
+                    <Text
+                        numberOfLines={1}
+                        style={{
+                            fontFamily: Outfit.SemiBold,
+                            fontSize: responsiveFontSize(2.2),
+                            color: Colors[colorScheme ?? 'dark'].text,
+                            flexShrink: 1,
+                        }}
+                    >
+                        {item?.userName}
+                    </Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+                        {[1, 2, 3, 4, 5].map((star) =>
+                            star <= Math.round(item?.rating || 0) ? (
+                                <AntDesign key={star} name="star" size={14} color="#fcb322ff" />
+                            ) : (
+                                <Ionicons key={star} name="star-outline" size={14} color="#fcb322ff" />
+                            )
+                        )}
+                    </View>
+                </View>
                 <Text style={{
-                    fontFamily: Outfit.SemiBold,
-                    fontSize: responsiveFontSize(2.2),
-                    marginBottom: 4
-                }}>{item?.userName}</Text>
-                <Text style={{
-                    color: '#444',
+                    color: Colors[colorScheme ?? 'dark'].icon,
                     fontSize: responsiveFontSize(1.6),
                     fontFamily: Outfit.Medium
                 }}>{item?.comment}
@@ -76,7 +101,8 @@ const ReviewTopTab = ({ reviews, chargerId }: {
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
                             <Text style={{
                                 fontSize: responsiveFontSize(1.9),
-                                fontFamily: Outfit.SemiBold
+                                fontFamily: Outfit.SemiBold,
+                                color: Colors[colorScheme ?? 'dark'].text,
                             }}>Reviews & Rating</Text>
                             <TouchableOpacity
                                 activeOpacity={.8}
@@ -92,7 +118,7 @@ const ReviewTopTab = ({ reviews, chargerId }: {
                                     marginVertical: "auto"
 
                                 }} >
-                                <Ionicons name="add-circle-outline" size={28} color="black" />
+                                <Ionicons name="add-circle-outline" size={28} color={Colors[colorScheme ?? 'dark'].text} />
                             </TouchableOpacity>
                         </View>
                     )}

@@ -1,3 +1,4 @@
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import ItemSeparator from '@/components/Setting/ItemSeparator'
 import SettingItem from '@/components/Setting/SettingItem'
 import SimpleHeader from '@/components/ui/SimpleHeader'
@@ -5,7 +6,7 @@ import { Colors } from '@/constants/theme'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { router } from 'expo-router'
 import React from 'react'
-import { useColorScheme, View } from 'react-native'
+import { View } from 'react-native'
 import { responsiveHeight, responsiveWidth } from 'react-native-responsive-dimensions'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
@@ -22,7 +23,7 @@ const help = () => {
                 marginTop: responsiveHeight(1),
             }} >
                 <SettingItem
-                    icon={<MaterialCommunityIcons name="comment-question-outline" size={24} color="#222" />}
+                    icon={<MaterialCommunityIcons name="comment-question-outline" size={24} color={Colors[colorScheme ?? 'dark'].text} />}
                     name="FAQ's"
                     onPress={() => router.push("/(app)/(stack)/(settings)/faq")} />
                 <ItemSeparator />
